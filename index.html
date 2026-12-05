@@ -10,6 +10,7 @@
 :root{color-scheme:dark;--bg:#101722;--card:#192333;--text:#eef4ff;--muted:#a8b8ca;--line:#334155;--accent:#9dd7c8;--ink:#10251f;--danger:#ffaaaa}
 :root[data-theme="light"]{color-scheme:light;--bg:#f1f5f7;--card:#fff;--text:#172331;--muted:#526577;--line:#c9d4de;--accent:#236e59;--ink:#fff;--danger:#a32232}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,sans-serif}main{max-width:680px;margin:auto;padding:22px 16px 48px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1{font-size:32px;letter-spacing:2px;margin:4px 0}h2{font-size:18px;margin:0 0 12px}h3{margin:0;font-size:18px;overflow-wrap:anywhere}p{margin:5px 0;overflow-wrap:anywhere}small,.muted{color:var(--muted)}section,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}button,input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);padding:10px 12px;min-width:0}button{cursor:pointer;min-height:42px}button.primary{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:700}button.danger{color:var(--danger)}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 4px}input,select,textarea{width:100%;font-size:16px}textarea{resize:vertical}a{color:var(--accent);overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.stat{padding:12px 8px;text-align:center;border:1px solid var(--line);border-radius:12px;background:var(--card)}.stat b{display:block;font-size:26px;color:var(--accent)}.stat small{font-size:12px}.pill{border:1px solid var(--line);border-radius:30px;padding:3px 9px;font-size:12px;color:var(--accent)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1}.hidden,[hidden]{display:none!important}.notice{color:var(--danger)}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}#message{min-height:20px;margin:6px 0;color:var(--muted)}
+.grid>div{min-width:0}input[type="date"]{display:block;appearance:none;-webkit-appearance:none;width:100%;min-width:0;max-width:100%;height:46px}input[type="date"]::-webkit-date-and-time-value{text-align:left;min-width:0}
 </style>
 </head>
 <body><main>
@@ -26,7 +27,7 @@
 </form></section>
 <section><h2 data-t="applications"></h2><label for="filter" data-t="filter"></label><select id="filter"></select><div id="list"></div></section>
 <section><h2 data-t="backup"></h2><p class="muted" data-t="local"></p><div class="actions"><button id="export" type="button" data-t="export"></button><button id="import" type="button" data-t="import"></button></div><input id="file" type="file" accept=".json,application/json" hidden><p id="message" role="status"></p></section>
-<footer>CAREER OS v1.0.0 · Build. Learn. Repeat.</footer>
+<footer>CAREER OS v1.0.1 · Build. Learn. Repeat.</footer>
 </main>
 <script>
 'use strict';
