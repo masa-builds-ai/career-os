@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101722">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>CAREER OS</title>
+<style>
+:root{color-scheme:dark;--bg:#101722;--card:#192333;--text:#eef4ff;--muted:#a8b8ca;--line:#334155;--accent:#9dd7c8;--ink:#10251f;--danger:#ffaaaa}
+:root[data-theme="light"]{color-scheme:light;--bg:#f1f5f7;--card:#fff;--text:#172331;--muted:#526577;--line:#c9d4de;--accent:#236e59;--ink:#fff;--danger:#a32232}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,sans-serif}main{max-width:680px;margin:auto;padding:22px 16px 48px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1{font-size:32px;letter-spacing:2px;margin:4px 0}h2{font-size:18px;margin:0 0 12px}h3{margin:0;font-size:18px;overflow-wrap:anywhere}p{margin:5px 0;overflow-wrap:anywhere}small,.muted{color:var(--muted)}section,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}button,input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);padding:10px 12px;min-width:0}button{cursor:pointer;min-height:42px}button.primary{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:700}button.danger{color:var(--danger)}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 4px}input,select,textarea{width:100%;font-size:16px}textarea{resize:vertical}a{color:var(--accent);overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.stat{padding:12px 8px;text-align:center;border:1px solid var(--line);border-radius:12px;background:var(--card)}.stat b{display:block;font-size:26px;color:var(--accent)}.stat small{font-size:12px}.pill{border:1px solid var(--line);border-radius:30px;padding:3px 9px;font-size:12px;color:var(--accent)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1}.hidden,[hidden]{display:none!important}.notice{color:var(--danger)}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}#message{min-height:20px;margin:6px 0;color:var(--muted)}
+</style>
+</head>
+<body><main>
+<header><small>100 Days of Building · DAY 6</small><div class="row"><button id="language" type="button">日本語</button><button id="theme" type="button">Light</button></div></header>
+<h1>CAREER OS</h1><p class="muted" data-t="subtitle"></p>
+<div class="stats"><div class="stat"><b id="total">0</b><small data-t="total"></small></div><div class="stat"><b id="active">0</b><small data-t="active"></small></div><div class="stat"><b id="offers">0</b><small data-t="offers"></small></div></div>
+<section><h2 id="formTitle"></h2><form id="applicationForm">
+<div class="grid"><div><label for="company" data-t="company"></label><input id="company" required maxlength="120"></div><div><label for="role" data-t="role"></label><input id="role" required maxlength="120"></div></div>
+<label for="url" data-t="url"></label><input id="url" type="url" placeholder="https://" maxlength="1000">
+<div class="grid"><div><label for="status" data-t="status"></label><select id="status"></select></div><div><label for="date" data-t="date"></label><input id="date" type="date"></div></div>
+<label for="action" data-t="action"></label><input id="action" maxlength="240">
+<label for="notes" data-t="notes"></label><textarea id="notes" rows="2" maxlength="2000"></textarea>
+<div class="actions"><button class="primary" id="save" type="submit"></button><button id="cancel" type="button" data-t="cancel" hidden></button></div>
+</form></section>
+<section><h2 data-t="applications"></h2><label for="filter" data-t="filter"></label><select id="filter"></select><div id="list"></div></section>
+<section><h2 data-t="backup"></h2><p class="muted" data-t="local"></p><div class="actions"><button id="export" type="button" data-t="export"></button><button id="import" type="button" data-t="import"></button></div><input id="file" type="file" accept=".json,application/json" hidden><p id="message" role="status"></p></section>
+<footer>CAREER OS v1.0.0 · Build. Learn. Repeat.</footer>
+</main>
+<script>
+'use strict';
+const KEY='career-os-v1';
+const states=['saved','applied','interview','offer','closed'];
+const words={en:{subtitle:'Organize your next career move.',total:'Total',active:'In progress',offers:'Offers',add:'Add application',editTitle:'Edit application',company:'Company',role:'Role',url:'Job URL (optional)',status:'Status',date:'Next deadline',action:'Next action',notes:'Notes',save:'Add application',update:'Save changes',cancel:'Cancel',applications:'Applications',filter:'Filter by status',all:'All statuses',saved:'Saved',applied:'Applied',interview:'Interview',offer:'Offer',closed:'Closed',empty:'No applications to display.',edit:'Edit',remove:'Delete',open:'Open job listing',overdue:'Overdue',backup:'Data & backup',local:'Data stays in this browser. Export a backup before switching devices or clearing browser data.',export:'Export JSON',import:'Import JSON',importConfirm:'Replace current applications with this backup?',deleteConfirm:'Delete this application?',invalid:'Invalid backup file.',restored:'Backup restored.',storageError:'Could not save. Export a backup to protect your data.',light:'Light',dark:'Dark'},ja:{subtitle:'次のキャリアへの一歩を整理する。',total:'登録件数',active:'選考中',offers:'内定',add:'応募情報を追加',editTitle:'応募情報を編集',company:'企業名',role:'職種',url:'求人URL（任意）',status:'選考状況',date:'次の期限',action:'次のアクション',notes:'メモ',save:'追加する',update:'変更を保存',cancel:'キャンセル',applications:'応募一覧',filter:'選考状況で絞り込み',all:'すべて',saved:'検討中',applied:'応募済み',interview:'面接・選考中',offer:'内定',closed:'終了',empty:'表示する応募情報がありません。',edit:'編集',remove:'削除',open:'求人ページを開く',overdue:'期限超過',backup:'データ・バックアップ',local:'データはこのブラウザ内に保存されます。端末の変更やブラウザデータの消去前にバックアップしてください。',export:'JSONを書き出す',import:'JSONを読み込む',importConfirm:'現在の応募情報をバックアップの内容で置き換えますか？',deleteConfirm:'この応募情報を削除しますか？',invalid:'無効なバックアップファイルです。',restored:'バックアップを復元しました。',storageError:'保存できませんでした。バックアップを書き出してください。',light:'ライト',dark:'ダーク'}};
+const $=id=>document.getElementById(id);
+let data={lang:'en',theme:'dark',items:[]};
+let editing=null;
+const fields=['company','role','url','status','date','action','notes'];
+function safeUrl(v){try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
+function validItem(x){return x&&typeof x.id==='string'&&x.id&&fields.every(k=>typeof x[k]==='string')&&x.company.trim()&&x.role.trim()&&states.includes(x.status)&&(!x.date||/^\d{4}-\d{2}-\d{2}$/.test(x.date))&&(!x.url||safeUrl(x.url))}
+function validItems(x){return Array.isArray(x)&&x.every(validItem)&&new Set(x.map(i=>i.id)).size===x.length}
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&validItems(v.items)){data.items=v.items;data.lang=v.lang==='ja'?'ja':'en';data.theme=v.theme==='light'?'light':'dark'}}catch{}
+const t=k=>words[data.lang][k];
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data));$('message').textContent=''}catch{$('message').textContent=t('storageError')}}
+function options(el,keys){const old=el.value;el.replaceChildren();keys.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=t(k);el.append(o)});if(keys.includes(old))el.value=old}
+function renderLanguage(){document.documentElement.lang=data.lang;document.documentElement.dataset.theme=data.theme;document.querySelector('meta[name="theme-color"]').content=data.theme==='dark'?'#101722':'#f1f5f7';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('language').textContent=data.lang==='en'?'日本語':'English';$('theme').textContent=t(data.theme==='dark'?'light':'dark');$('formTitle').textContent=t(editing?'editTitle':'add');$('save').textContent=t(editing?'update':'save');$('cancel').hidden=!editing;options($('status'),states);options($('filter'),['all',...states]);renderList()}
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function element(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function renderList(){const items=data.items;$('total').textContent=items.length;$('active').textContent=items.filter(x=>['applied','interview'].includes(x.status)).length;$('offers').textContent=items.filter(x=>x.status==='offer').length;const list=$('list');list.replaceChildren();const visible=items.filter(x=>$('filter').value==='all'||x.status===$('filter').value).sort((a,b)=>(a.date||'9999-99-99').localeCompare(b.date||'9999-99-99'));if(!visible.length)list.append(element('p',t('empty'),'muted'));visible.forEach(x=>{const c=element('article','','card');const head=element('div','','row');head.append(element('h3',x.company),element('span',t(x.status),'pill'));c.append(head,element('p',x.role,'muted'));if(x.action)c.append(element('p',t('action')+': '+x.action));if(x.date){const late=x.date<today()&&!['offer','closed'].includes(x.status);c.append(element('p',t('date')+': '+x.date+(late?' · '+t('overdue'):''),late?'notice':'muted'))}if(x.notes)c.append(element('p',x.notes,'muted'));const link=safeUrl(x.url);if(link){const a=element('a',t('open'));a.href=link;a.target='_blank';a.rel='noopener noreferrer';c.append(a)}const actions=element('div','','actions');const edit=element('button',t('edit'));edit.onclick=()=>{editing=x.id;fields.forEach(k=>$(k).value=x[k]);renderLanguage();$('applicationForm').scrollIntoView({behavior:'smooth',block:'start'})};const del=element('button',t('remove'),'danger');del.onclick=()=>{if(!confirm(t('deleteConfirm')))return;data.items=data.items.filter(i=>i.id!==x.id);if(editing===x.id)resetForm();persist();renderList()};actions.append(edit,del);c.append(actions);list.append(c)})}
+function resetForm(){editing=null;$('applicationForm').reset();$('status').value='saved';renderLanguage()}
+$('applicationForm').addEventListener('submit',e=>{e.preventDefault();const x={id:editing||(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2))};fields.forEach(k=>x[k]=$(k).value.trim());if(!validItem(x)){alert(t('invalid'));return}if(editing)data.items=data.items.map(i=>i.id===editing?x:i);else data.items.push(x);persist();resetForm()});
+$('cancel').onclick=resetForm;$('filter').onchange=renderList;
+$('language').onclick=()=>{data.lang=data.lang==='en'?'ja':'en';persist();renderLanguage()};$('theme').onclick=()=>{data.theme=data.theme==='dark'?'light':'dark';persist();renderLanguage()};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,items:data.items},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='career-os-backup-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('import').onclick=()=>$('file').click();$('file').onchange=async()=>{const f=$('file').files[0];try{if(!f)return;const v=JSON.parse(await f.text());if(v.version!==1||!validItems(v.items))throw Error();if(!confirm(t('importConfirm')))return;data.items=v.items;resetForm();persist();if(!$('message').textContent)$('message').textContent=t('restored')}catch{$('message').textContent=t('invalid')}finally{$('file').value=''}};
+renderLanguage();
+</script></body></html>
